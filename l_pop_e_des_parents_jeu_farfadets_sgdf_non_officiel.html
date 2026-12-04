@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Épopée des Parents : Jeu sur la proposition pédagogique Farfadets – Scouts et Guides de France (Non officiel)</title>
+  <meta name="description" content="Jeu éducatif interactif et gratuit pour découvrir la proposition pédagogique de la branche Farfadets des Scouts et Guides de France (SGDF) : accompagnement des enfants de 6-8 ans, rôle des parents-animateurs et du responsable Farfadets, les 6 Grandir, la Carte GPS, la Balise, l'épopée de Tom et Prune, les B.A.S.E. et la vie de la ronde. Application non officielle.">
+  <meta name="keywords" content="Farfadets, Scouts et Guides de France, SGDF, proposition pédagogique Farfadets, parents-animateurs, responsable Farfadets, 6-8 ans, les 6 Grandir, Carte GPS, Balise Farfadets, la ronde, Tom et Prune, B.A.S.E., jeu éducatif scoutisme, non officiel">
+  <meta name="author" content="Outil pédagogique indépendant pour parents-animateurs">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Partage -->
+  <meta property="og:title" content="L'Épopée des Parents : Jeu sur la proposition pédagogique Farfadets – Scouts et Guides de France (Non officiel)">
+  <meta property="og:description" content="Explorez en 4 étapes ludiques la proposition pédagogique de la branche Farfadets (6-8 ans) des Scouts et Guides de France : outils de la ronde, les 6 Grandir, mises en situation et brevet imprimable.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Données structurées JSON-LD (Schema.org LearningResource / WebApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LearningResource", "WebApplication"],
+    "name": "L'Épopée des Parents : Jeu sur la proposition pédagogique Farfadets – Scouts et Guides de France (Non officiel)",
+    "description": "Application web éducative interactive et autonome permettant aux parents-animateurs de découvrir la proposition pédagogique de la branche Farfadets (enfants de 6 à 8 ans) des Scouts et Guides de France (SGDF) : la ronde, la maîtrise, les 6 Grandir, la Carte GPS, la Balise, la Malle aux trésors, le Grimoire et les B.A.S.E. Ressource indépendante et non officielle.",
+    "inLanguage": "fr-FR",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Linux, Web Browser",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Interactive Game",
+    "educationalUse": "Formation et découverte pédagogique des parents-animateurs de la branche Farfadets (6-8 ans)",
+    "audience": {
+      "@type": "EducationalAudience",
+      "educationalRole": "parent"
+    },
+    "about": {
+      "@type": "Thing",
+      "name": "Proposition pédagogique de la branche Farfadets des Scouts et Guides de France (6-8 ans)"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Projet pédagogique indépendant et non officiel"
+    }
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       VARIABLES & IDENTITÉ VISUELLE FARFADETS (6-8 ANS)
+       ========================================================================== */
+    :root {
+      --vert-pomme: #65B32E;
+      --vert-pomme-hover: #539922;
+      --vert-pomme-clair: #EBF7E3;
+      --vert-foret: #2D5A1E;
+      --jaune-soleil: #F4A21A;
+      --jaune-soleil-clair: #FEF4E2;
+      --fond-parchemin: #FDF9F0;
+      --blanc-carte: #FFFFFF;
+      --texte-ardoise: #1F2937;
+      --texte-secondaire: #4B5563;
+      --bois-chaleureux: #6D4C41;
+      --bois-clair: #EFEBE9;
+      --bordure-douce: #E2D9C8;
+      --ombre-douce: 0 8px 24px rgba(45, 90, 30, 0.08);
+      --ombre-survol: 0 12px 28px rgba(45, 90, 30, 0.14);
+      --rouge-erreur: #DC2626;
+      --rouge-clair: #FEE2E2;
+      --rayon-carte: 18px;
+      --rayon-bouton: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Ubuntu', 'Cantarell', 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif;
+      background-color: var(--fond-parchemin);
+      color: var(--texte-ardoise);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(101, 179, 46, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 90% 85%, rgba(244, 162, 26, 0.09) 0%, transparent 40%);
+    }
+
+    /* ==========================================================================
+       EN-TÊTE & BADGE NON OFFICIEL
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--vert-foret) 0%, #3A7227 100%);
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .unofficial-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FEF4E2;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .header-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      background: var(--vert-pomme);
+      border: 2px solid #FFFFFF;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .brand-text h1 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.15px;
+    }
+
+    .brand-text p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stars-badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-gps {
+      background-color: var(--jaune-soleil);
+      color: #1F2937;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-gps:hover {
+      background-color: #FFB330;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       BARRE DE PROGRESSION INTERACTIVE
+       ========================================================================== */
+    .progress-nav {
+      background-color: var(--blanc-carte);
+      border-bottom: 1px solid var(--bordure-douce);
+      padding: 0.75rem 1rem;
+    }
+
+    .progress-container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bois-clair);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, var(--vert-pomme), var(--jaune-soleil));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .steps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--texte-secondaire);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--fond-parchemin);
+      border: 1px solid var(--bordure-douce);
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .step-pill.active {
+      background: var(--vert-pomme);
+      color: #FFFFFF;
+      border-color: var(--vert-pomme);
+      box-shadow: 0 2px 8px rgba(101, 179, 46, 0.35);
+    }
+
+    .step-pill.done {
+      background: var(--vert-pomme-clair);
+      color: var(--vert-foret);
+      border-color: var(--vert-pomme);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.09);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .step-pill.active .step-num {
+      background: #FFFFFF;
+      color: var(--vert-foret);
+    }
+
+    /* ==========================================================================
+       CONTENEUR PRINCIPAL & CARTES
+       ========================================================================== */
+    main {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 1.65rem auto;
+      padding: 0 1.25rem;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.32s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--blanc-carte);
+      border: 1px solid var(--bordure-douce);
+      border-radius: var(--rayon-carte);
+      padding: 2rem;
+      box-shadow: var(--ombre-douce);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed var(--bordure-douce);
+    }
+
+    .section-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--vert-pomme-clair);
+      color: var(--vert-foret);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--vert-pomme);
+    }
+
+    .section-header h2 {
+      font-size: 1.42rem;
+      color: var(--vert-foret);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header p {
+      color: var(--texte-secondaire);
+      font-size: 0.95rem;
+    }
+
+    /* Boutons généraux */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--rayon-bouton);
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background-color: var(--vert-pomme);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(101, 179, 46, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--vert-pomme-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      background-color: #B9C4B1;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--bois-chaleureux);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary:hover {
+      background-color: #563A31;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--blanc-carte);
+      color: var(--vert-foret);
+      border: 2px solid var(--vert-pomme);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--vert-pomme-clair);
+    }
+
+    /* ==========================================================================
+       ÉTAPE 1 : ACCUEIL, BRIEFING & VRAI/FAUX BRISE-GLACE
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.8rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--jaune-soleil-clair);
+      color: #854D0E;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--jaune-soleil);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      color: var(--vert-foret);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+    }
+
+    .info-highlight {
+      background: var(--vert-pomme-clair);
+      border-left: 5px solid var(--vert-pomme);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      margin: 1rem 0;
+      font-size: 0.94rem;
+    }
+
+    .info-highlight strong {
+      color: var(--vert-foret);
+    }
+
+    .hero-art {
+      background: linear-gradient(180deg, #E3F3D8 0%, #FDF9F0 100%);
+      border: 2px solid var(--bordure-douce);
+      border-radius: 20px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+      color: var(--bois-chaleureux);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 10px;
+      border: 2px solid var(--bordure-douce);
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: var(--fond-parchemin);
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--vert-pomme);
+      background: #FFFFFF;
+    }
+
+    /* Cartes Vrai ou Faux */
+    .icebreaker-section {
+      border-top: 2px dashed var(--bordure-douce);
+      padding-top: 1.5rem;
+      margin-top: 1.4rem;
+    }
+
+    .icebreaker-section h3 {
+      color: var(--vert-foret);
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .tf-card {
+      background: var(--fond-parchemin);
+      border: 2px solid var(--bordure-douce);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .tf-card.solved-ok {
+      border-color: var(--vert-pomme);
+      background: var(--vert-pomme-clair);
+    }
+
+    .tf-card.solved-ko {
+      border-color: var(--jaune-soleil);
+      background: var(--jaune-soleil-clair);
+    }
+
+    .tf-statement {
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 1rem;
+      color: var(--texte-ardoise);
+    }
+
+    .tf-buttons {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-tf {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 2px solid var(--bordure-douce);
+      background: #FFFFFF;
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-tf:hover:not(:disabled) {
+      border-color: var(--vert-pomme);
+      background: var(--vert-pomme-clair);
+    }
+
+    .btn-tf:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .tf-feedback {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--texte-ardoise);
+      display: none;
+    }
+
+    .tf-feedback.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       JEUX D'ASSOCIATION (ÉTAPE 2 & ÉTAPE 3)
+       ========================================================================== */
+    .instruction-banner {
+      background: var(--jaune-soleil-clair);
+      border: 1px solid var(--jaune-soleil);
+      color: #78350F;
+      padding: 0.85rem 1.1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .tree-banner {
+      background: linear-gradient(135deg, #EBF7E3 0%, #FEF4E2 100%);
+      border: 1px solid var(--bordure-douce);
+      border-radius: 14px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 1.4rem;
+      align-items: stretch;
+    }
+
+    .match-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    .match-col-title {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--bois-chaleureux);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .match-item {
+      background: var(--fond-parchemin);
+      border: 2px solid var(--bordure-douce);
+      border-radius: 14px;
+      padding: 0.88rem 1.05rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--texte-ardoise);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .match-item:hover:not(.matched) {
+      border-color: var(--vert-pomme);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .match-item.selected {
+      border-color: var(--jaune-soleil);
+      background: var(--jaune-soleil-clair);
+      box-shadow: 0 0 0 3px rgba(244, 162, 26, 0.26);
+    }
+
+    .match-item.matched {
+      border-color: var(--vert-pomme);
+      background: var(--vert-pomme-clair);
+      color: var(--vert-foret);
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      border-color: var(--rouge-erreur);
+      background: var(--rouge-clair);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .item-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--bordure-douce);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feedback-panel {
+      margin-top: 1.25rem;
+      padding: 1.05rem 1.3rem;
+      border-radius: 14px;
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.success {
+      background: var(--vert-pomme-clair);
+      border: 1.5px solid var(--vert-pomme);
+      color: var(--vert-foret);
+    }
+
+    .feedback-panel.error {
+      background: var(--rouge-clair);
+      border: 1.5px solid var(--rouge-erreur);
+      color: #991B1B;
+    }
+
+    /* ==========================================================================
+       ÉTAPE 4 : MISES EN SITUATION, TEMPS DES COULEURS & BREVET
+       ========================================================================== */
+    .scenario-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-weight: 700;
+      color: var(--bois-chaleureux);
+      font-size: 0.92rem;
+    }
+
+    .scenario-box {
+      background: var(--fond-parchemin);
+      border: 2px solid var(--bordure-douce);
+      border-radius: 16px;
+      padding: 1.3rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .scenario-tag {
+      display: inline-block;
+      background: var(--bois-chaleureux);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .scenario-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--texte-ardoise);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.78rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: 2px solid var(--bordure-douce);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--texte-ardoise);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--vert-pomme);
+      background: var(--vert-pomme-clair);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--fond-parchemin);
+      border: 1px solid var(--bordure-douce);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--vert-foret);
+    }
+
+    .option-btn.correct {
+      border-color: var(--vert-pomme);
+      background: var(--vert-pomme-clair);
+      color: var(--vert-foret);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--vert-pomme);
+      color: #FFFFFF;
+      border-color: var(--vert-pomme);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--rouge-erreur);
+      background: var(--rouge-clair);
+      color: #991B1B;
+    }
+
+    .option-btn.incorrect .option-letter {
+      background: var(--rouge-erreur);
+      color: #FFFFFF;
+      border-color: var(--rouge-erreur);
+    }
+
+    /* Temps des couleurs (7 couleurs symboliques) */
+    .emotions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0 1.25rem 0;
+    }
+
+    .emotion-card {
+      border: 2px solid var(--bordure-douce);
+      border-radius: 16px;
+      padding: 0.9rem 0.55rem;
+      text-align: center;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .emotion-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .emotion-card.selected {
+      border-width: 3px;
+      transform: scale(1.04);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .emotion-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin: 0 auto 0.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Brevet d'Explorateur Parent-Animateur */
+    .diploma-wrapper {
+      background: #FFFDF7;
+      border: 6px double var(--vert-pomme);
+      border-radius: 20px;
+      padding: 2.2rem;
+      position: relative;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(45, 90, 30, 0.12);
+      margin-top: 1.5rem;
+    }
+
+    .diploma-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--jaune-soleil);
+    }
+    .diploma-corner.tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+    .diploma-corner.tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+    .diploma-corner.bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+    .diploma-corner.br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+    .diploma-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--bois-chaleureux);
+    }
+
+    .diploma-title {
+      font-size: 1.82rem;
+      color: var(--vert-foret);
+      margin: 0.35rem 0 0.85rem 0;
+    }
+
+    .diploma-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--vert-pomme);
+      border-bottom: 2px dashed var(--jaune-soleil);
+      display: inline-block;
+      padding: 0.2rem 1.5rem;
+      margin: 0.35rem 0 0.85rem 0;
+    }
+
+    .diploma-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: 1.1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .diploma-pill {
+      background: var(--vert-pomme-clair);
+      border: 1px solid var(--vert-pomme);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      color: var(--vert-foret);
+      font-weight: 600;
+    }
+
+    .diploma-acquis {
+      background: #FFFFFF;
+      border: 1px solid var(--bordure-douce);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      max-width: 730px;
+      margin: 1rem auto;
+      font-size: 0.9rem;
+    }
+
+    .diploma-acquis h4 {
+      color: var(--vert-foret);
+      margin-bottom: 0.4rem;
+    }
+
+    .diploma-acquis ul {
+      padding-left: 1.2rem;
+      color: var(--texte-secondaire);
+    }
+
+    .diploma-signatures {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1.6rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--bordure-douce);
+      font-size: 0.88rem;
+      color: var(--texte-secondaire);
+    }
+
+    /* ==========================================================================
+       SYNTHÈSE ÉDITORIALE (SEO & REPÈRES PÉDAGOGIQUES)
+       ========================================================================== */
+    .seo-summary-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--bordure-douce);
+      border-radius: 16px;
+      padding: 1.35rem 1.6rem;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--texte-secondaire);
+    }
+
+    .seo-summary-card h3 {
+      color: var(--vert-foret);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       MODALE : CARTE GPS (AIDE-MÉMOIRE PERMANENT)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 41, 55, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--fond-parchemin);
+      border: 3px solid var(--vert-pomme);
+      border-radius: 20px;
+      max-width: 840px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--bordure-douce);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-header h3 {
+      color: var(--vert-foret);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .btn-close {
+      background: var(--bois-clair);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--bois-chaleureux);
+    }
+
+    .gps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+
+    .gps-block {
+      background: #FFFFFF;
+      border: 1px solid var(--bordure-douce);
+      border-radius: 14px;
+      padding: 1.05rem 1.2rem;
+    }
+
+    .gps-block h4 {
+      color: var(--vert-foret);
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+    }
+
+    .gps-block p,
+    .gps-block ul {
+      font-size: 0.91rem;
+      color: var(--texte-ardoise);
+    }
+
+    .gps-block ul {
+      padding-left: 1.15rem;
+    }
+
+    .gps-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Notification Toast non bloquante */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bois-chaleureux);
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 1100;
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem 1.5rem;
+      font-size: 0.84rem;
+      color: var(--texte-secondaire);
+      border-top: 1px solid var(--bordure-douce);
+      background: rgba(255, 255, 255, 0.82);
+      margin-top: auto;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE & FEUILLE DE STYLE D'IMPRESSION (@media print)
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .matching-grid,
+      .form-grid,
+      .tf-grid,
+      .gps-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.35rem;
+      }
+      .hero-title {
+        font-size: 1.48rem;
+      }
+    }
+
+    @media print {
+      header, .progress-nav, .no-print, footer, .modal-backdrop, .toast-msg, .seo-summary-card {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .diploma-wrapper {
+        box-shadow: none;
+        border: 5px solid #65B32E;
+        page-break-inside: avoid;
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       EN-TÊTE PRINCIPAL & BADGE NON OFFICIEL
+       ====================================================================== -->
+  <header>
+    <div class="header-inner">
+      <div class="unofficial-banner">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span>Application éducative non officielle • Découverte de la branche Farfadets des Scouts et Guides de France</span>
+      </div>
+
+      <div class="header-main">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <!-- SVG Tente & Forêt -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18"/>
+              <path d="M12 4L4 20h16L12 4z"/>
+              <path d="M12 4v16"/>
+              <path d="M12 13l-3 7h6l-3-7z" fill="#F4A21A" stroke="none"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>L'Épopée des Parents : Le Jeu de la Proposition Pédagogique Farfadets</h1>
+            <p>Parcours ludique pour les parents-animateurs (enfants de 6-8 ans • Scouts et Guides de France)</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="stars-badge" title="Étoiles d'Explorateur gagnées">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F4A21A" stroke="#FFFFFF" stroke-width="1.5" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span id="starsDisplay">0 / 20 Étoiles d'Explorateur</span>
+          </div>
+
+          <button type="button" class="btn-gps" id="openGpsBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+            Carte GPS (Aide-mémoire)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       BARRE DE PROGRESSION INTERACTIVE (4 ÉTAPES)
+       ====================================================================== -->
+  <nav class="progress-nav" aria-label="Progression des 4 étapes du parcours">
+    <div class="progress-container">
+      <div class="progress-track" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="progressBarTrack">
+        <div class="progress-fill" id="progressBarFill"></div>
+      </div>
+      <div class="steps-row">
+        <div class="step-pill active" id="pill-1"><span class="step-num">1</span> Accueil &amp; Briefing de la Ronde</div>
+        <div class="step-pill" id="pill-2"><span class="step-num">2</span> La Malle aux Trésors</div>
+        <div class="step-pill" id="pill-3"><span class="step-num">3</span> L'Arbre des 6 Grandir</div>
+        <div class="step-pill" id="pill-4"><span class="step-num">4</span> Terrain &amp; Temps des Couleurs</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       CONTENU PRINCIPAL
+       ====================================================================== -->
+  <main>
+
+    <!-- ====================================================================
+         ÉTAPE 1 — ACCUEIL & BRIEFING DE LA RONDE
+         ==================================================================== -->
+    <section class="screen active" id="screen-1">
+      <article class="card">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-tag">Branche Farfadets (6-8 ans) • Scouts et Guides de France</span>
+            <h2 class="hero-title">Bienvenue dans l'aventure des Parents-Animateurs !</h2>
+            <p>
+              Chez les <strong>Farfadets des Scouts et Guides de France</strong>, les enfants de <strong>6 à 8 ans</strong> vivent leurs premiers pas de scoutisme au sein d'une <strong>ronde</strong>, accompagnés par leurs parents dans un cadre familial, joyeux et rassurant.
+            </p>
+
+            <div class="info-highlight">
+              <p>
+                <strong>Une proposition pédagogique unique :</strong><br>
+                • <strong>Les Parents-Animateurs :</strong> À tour de rôle, vous préparez et animez les rencontres de la ronde avec le soutien des autres parents.<br>
+                • <strong>Le Responsable Farfadets :</strong> Garant du scoutisme vécu par la ronde, il coordonne l'équipe des parents-animateurs, accompagne les préparations et veille au cadre éducatif et réglementaire.
+              </p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="parentNameInput">Votre prénom (Parent-Animateur)</label>
+                <input type="text" id="parentNameInput" value="Camille" placeholder="Votre prénom" maxlength="40">
+              </div>
+              <div class="form-group">
+                <label for="rondeNameInput">Nom de votre Ronde</label>
+                <input type="text" id="rondeNameInput" value="Ronde des Chênes" placeholder="Ex. Ronde des Chênes" maxlength="50">
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <!-- Illustration SVG Tente, Forêt et Foulard -->
+            <svg width="230" height="215" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration de la ronde Farfadets avec tente, arbres et foulard">
+              <circle cx="192" cy="38" r="22" fill="#F4A21A" opacity="0.92"/>
+              <!-- Sapins -->
+              <path d="M36 152L62 86L88 152H36Z" fill="#2D5A1E"/>
+              <path d="M30 172L62 108L94 172H30Z" fill="#65B32E"/>
+              <rect x="57" y="172" width="10" height="20" rx="2" fill="#6D4C41"/>
+
+              <path d="M162 155L184 100L206 155H162Z" fill="#2D5A1E"/>
+              <path d="M156 174L184 120L212 174H156Z" fill="#65B32E"/>
+              <rect x="179" y="174" width="10" height="18" rx="2" fill="#6D4C41"/>
+
+              <!-- Sol prairie -->
+              <ellipse cx="120" cy="194" rx="105" ry="15" fill="#D5ECC2"/>
+
+              <!-- Tente canadienne -->
+              <path d="M72 184L120 102L168 184H72Z" fill="#FEF4E2" stroke="#2D5A1E" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M120 102V184" stroke="#2D5A1E" stroke-width="2.5"/>
+              <path d="M120 138L102 184H138L120 138Z" fill="#65B32E"/>
+
+              <!-- Foulard scout symbolique en haut -->
+              <path d="M100 54L120 82L140 54H100Z" fill="#65B32E" stroke="#2D5A1E" stroke-width="2"/>
+              <circle cx="120" cy="65" r="4" fill="#F4A21A"/>
+            </svg>
+            <p style="font-weight: 700; color: var(--vert-foret); margin-top: 0.35rem;">
+              4 étapes interactives pour explorer la ronde
+            </p>
+            <p style="font-size: 0.83rem; color: var(--texte-secondaire);">
+              100 % autonome • Brevet imprimable en PDF
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Cartes Vrai ou Faux pour briser la glace -->
+        <div class="icebreaker-section">
+          <h3>Brise-glace : 3 idées reçues « Vrai ou Faux » (3 Étoiles à gagner)</h3>
+          <p style="font-size: 0.92rem; color: var(--texte-secondaire);">
+            Testez vos premiers réflexes avant d'ouvrir la Malle aux Trésors !
+          </p>
+
+          <div class="tf-grid" id="tfGrid"></div>
+        </div>
+
+        <div style="margin-top: 1.6rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <span id="step1Status" style="font-weight: 700; color: var(--bois-chaleureux);">Cartes brise-glace répondues : 0 / 3</span>
+          <button type="button" class="btn btn-primary" id="toStep2Btn" disabled>
+            Continuer vers l'étape 2 : La Malle aux Trésors
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         ÉTAPE 2 — LA MALLE AUX TRÉSORS (OUTILS & RITUELS)
+         ==================================================================== -->
+    <section class="screen" id="screen-2">
+      <article class="card">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">
+            <!-- SVG Malle aux Trésors -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="9" width="18" height="11" rx="2"/>
+              <path d="M3 10l2-5h14l2 5"/>
+              <rect x="10" y="12" width="4" height="4" rx="1" fill="#F4A21A"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Étape 2 : La Malle aux Trésors (Outils &amp; Rituels de la Ronde)</h2>
+            <p>Reliez chacun des 6 outils et rituels de la branche Farfadets à son rôle éducatif dans la ronde.</p>
+          </div>
+        </div>
+
+        <div class="instruction-banner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span><strong>Comment jouer :</strong> Cliquez sur un <strong>outil à gauche</strong>, puis cliquez sur sa <strong>définition à droite</strong>.</span>
+        </div>
+
+        <div class="matching-grid">
+          <div class="match-column" id="tools-left">
+            <div class="match-col-title">Les 6 Outils &amp; Rituels</div>
+          </div>
+          <div class="match-column" id="tools-right">
+            <div class="match-col-title">Leur rôle dans la Ronde</div>
+          </div>
+        </div>
+
+        <div class="feedback-panel" id="feedback-step-2"></div>
+
+        <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <span id="progress-step-2" style="font-weight: 700; color: var(--bois-chaleureux);">Associations validées : 0 / 6</span>
+          <button type="button" class="btn btn-primary" id="toStep3Btn" disabled>
+            Continuer vers l'étape 3 : L'Arbre des 6 Grandir
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         ÉTAPE 3 — L'ARBRE DES 6 GRANDIR (PROGRESSION PERSONNELLE)
+         ==================================================================== -->
+    <section class="screen" id="screen-3">
+      <article class="card">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">
+            <!-- SVG Arbre des 6 Grandir -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-9"/>
+              <path d="M17 14c2.8 0 5-2.2 5-5 0-2.4-1.7-4.4-4-4.9C17.4 2.3 15.4 1 13 1c-2.6 0-4.7 1.8-5.1 4.2C5.6 5.6 4 7.6 4 10c0 2.8 2.2 5 5 5h8z"/>
+              <path d="M9 18l3-3 3 3"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Étape 3 : L'Arbre des 6 Grandir (Progression Personnelle)</h2>
+            <p>Chez les Farfadets, chaque enfant progresse à son rythme selon 6 grands axes de développement.</p>
+          </div>
+        </div>
+
+        <div class="tree-banner">
+          <!-- Illustration SVG Arbre stylisé -->
+          <svg width="58" height="58" viewBox="0 0 64 64" fill="none" style="flex-shrink:0;" aria-hidden="true">
+            <rect x="28" y="42" width="8" height="16" rx="2" fill="#6D4C41"/>
+            <circle cx="32" cy="26" r="18" fill="#65B32E"/>
+            <circle cx="20" cy="32" r="12" fill="#539922"/>
+            <circle cx="44" cy="32" r="12" fill="#539922"/>
+            <circle cx="24" cy="20" r="3" fill="#F4A21A"/>
+            <circle cx="40" cy="21" r="3" fill="#F4A21A"/>
+            <circle cx="32" cy="14" r="3" fill="#FEF4E2"/>
+            <circle cx="20" cy="32" r="3" fill="#FEF4E2"/>
+            <circle cx="44" cy="32" r="3" fill="#FEF4E2"/>
+            <circle cx="32" cy="30" r="3" fill="#F4A21A"/>
+          </svg>
+          <p style="font-size: 0.92rem; color: var(--texte-ardoise);">
+            <strong>Les 6 branches de l'Arbre des Grandir :</strong> Chaque axe est représenté par un symbole remis à l'enfant lors des « temps des trésors » lorsqu'il a exploré ce domaine de découverte. Reliez chaque axe à son exemple concret !
+          </p>
+        </div>
+
+        <div class="matching-grid">
+          <div class="match-column" id="grandir-left">
+            <div class="match-col-title">Les 6 Grandir</div>
+          </div>
+          <div class="match-column" id="grandir-right">
+            <div class="match-col-title">Situations concrètes vécues à la Ronde</div>
+          </div>
+        </div>
+
+        <div class="feedback-panel" id="feedback-step-3"></div>
+
+        <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <span id="progress-step-3" style="font-weight: 700; color: var(--bois-chaleureux);">Axes reliés : 0 / 6</span>
+          <button type="button" class="btn btn-primary" id="toStep4Btn" disabled>
+            Continuer vers l'étape 4 : Sur le Terrain
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         ÉTAPE 4 — SUR LE TERRAIN (5 MISES EN SITUATION) & TEMPS DES COULEURS
+         ==================================================================== -->
+    <section class="screen" id="screen-4">
+      <!-- PARTIE A : 5 MISES EN SITUATION -->
+      <article class="card" id="partA-card">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">
+            <!-- SVG Boussole GPS -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Étape 4 : Sur le Terrain (Mises en situation de Parent-Animateur)</h2>
+            <p>Mettez en pratique les repères de la Carte GPS et de la Balise face à 5 situations réelles de la vie de la ronde.</p>
+          </div>
+        </div>
+
+        <div class="scenario-meta">
+          <span id="scenarioCounter">Situation 1 sur 5</span>
+          <span id="scenarioThemeBadge" style="color: var(--vert-foret);">Thème : Épopée</span>
+        </div>
+
+        <div class="scenario-box">
+          <span class="scenario-tag" id="scenarioTag">Mise en situation</span>
+          <p class="scenario-question" id="scenarioQuestion"></p>
+        </div>
+
+        <div class="options-list" id="scenarioOptions"></div>
+
+        <div class="feedback-panel" id="feedback-step-4"></div>
+
+        <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" id="nextScenarioBtn" style="display: none;">
+            Situation suivante
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- PARTIE B : LE TEMPS DES COULEURS DU PARENT & BREVET FINAL -->
+      <article class="card" id="partB-card" style="display: none;">
+        <div class="section-header">
+          <div class="section-icon" aria-hidden="true">
+            <!-- SVG Arc-en-ciel / Couleurs -->
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 17a10 10 0 0 0-20 0"/>
+              <path d="M6 17a6 6 0 0 1 12 0"/>
+              <path d="M10 17a2 2 0 0 1 4 0"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Le Temps des Couleurs du Parent &amp; Votre Brevet d'Explorateur</h2>
+            <p>Comme à la fin d'une rencontre Farfadets, exprimez votre état d'esprit en couleur et formulez un petit engagement pour votre ronde.</p>
+          </div>
+        </div>
+
+        <div class="no-print">
+          <p style="font-weight: 700; color: var(--bois-chaleureux); margin-bottom: 0.35rem;">
+            1. Choisissez votre couleur du jour parmi les 7 couleurs symboliques :
+          </p>
+          <div class="emotions-grid" id="emotionsGrid"></div>
+
+          <div class="form-group" style="margin-top: 0.9rem;">
+            <label for="commitmentInput">2. Votre petit engagement personnel pour votre ronde cette année (facultatif) :</label>
+            <input type="text" id="commitmentInput" placeholder="Ex. Préparer un grand jeu de piste dans les bois avec le responsable Farfadets !" maxlength="120">
+          </div>
+        </div>
+
+        <!-- BREVET D'EXPLORATEUR PARENT-ANIMATEUR -->
+        <div class="diploma-wrapper" id="diplomaArea">
+          <div class="diploma-corner tl"></div>
+          <div class="diploma-corner tr"></div>
+          <div class="diploma-corner bl"></div>
+          <div class="diploma-corner br"></div>
+
+          <div style="margin-bottom: 0.5rem;">
+            <!-- Insigne SVG Feuille & Étoile -->
+            <svg width="58" height="58" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#EBF7E3" stroke="#65B32E" stroke-width="3"/>
+              <path d="M32 14C24 22 20 30 20 38C20 44.6 25.4 50 32 50C38.6 50 44 44.6 44 38C44 30 40 22 32 14Z" fill="#65B32E"/>
+              <path d="M32 22V48M32 34L25 29M32 40L39 34" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="diploma-subtitle">Proposition Pédagogique Farfadets (6-8 ans) • Scouts et Guides de France (Outil non officiel)</div>
+          <h3 class="diploma-title">Brevet d'Explorateur Parent-Animateur</h3>
+          <p>La Ronde certifie avec joie que</p>
+
+          <div class="diploma-name" id="diplomaPlayerName">Camille</div>
+
+          <p>
+            a exploré les repères éducatifs de la branche Farfadets des Scouts et Guides de France<br>
+            pour accompagner les enfants de la <strong id="diplomaRondeName">Ronde des Chênes</strong>.
+          </p>
+
+          <div class="diploma-meta">
+            <span class="diploma-pill" id="diplomaScorePill">Score : 20 / 20 Étoiles d'Explorateur</span>
+            <span class="diploma-pill" id="diplomaEmotionPill">Couleur : Jaune (Joie)</span>
+            <span class="diploma-pill" id="diplomaDatePill">Délivré le --/--/----</span>
+          </div>
+
+          <div class="diploma-acquis">
+            <h4>Repères pédagogiques explorés :</h4>
+            <ul>
+              <li><strong>La Ronde &amp; la Maîtrise :</strong> Co-animation entre les parents-animateurs (foulard du groupe) et le responsable Farfadets (chemise vert clair et foulard).</li>
+              <li><strong>Les Outils &amp; Rituels :</strong> Malle aux trésors, Grimoire, Mon carnet Farfadet, Carte GPS &amp; Balise, Charte de la ronde et B.A.S.E.</li>
+              <li><strong>Les 6 Grandir :</strong> Corps, Mains et tête, Cœur, Autres, Sagesse et Jésus.</li>
+              <li><strong>Posture éducative :</strong> Épopée co-construite avec les enfants, écoute des émotions, bienveillance et Temps des couleurs.</li>
+            </ul>
+            <p id="diplomaCommitmentText" style="margin-top: 0.7rem; font-style: italic; color: var(--vert-foret); display: none;"></p>
+          </div>
+
+          <div class="diploma-signatures">
+            <div>
+              <strong>Tom, Prune &amp; la Ronde</strong><br>
+              <span>Rituels &amp; Imaginaire de la forêt</span>
+            </div>
+            <div>
+              <strong>Le / La Responsable Farfadets</strong><br>
+              <span>Coordination &amp; Cadre Pédagogique</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+          <button type="button" class="btn btn-secondary" id="printDiplomaBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Imprimer / Enregistrer en PDF
+          </button>
+
+          <button type="button" class="btn btn-outline" id="replayBtn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+            </svg>
+            Rejouer
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ====================================================================
+         SYNTHÈSE PÉDAGOGIQUE ÉDITORIALE (INDEXATION & REPÈRES)
+         ==================================================================== -->
+    <section class="seo-summary-card" aria-label="Présentation de la proposition pédagogique Farfadets">
+      <h3>À propos de la branche Farfadets des Scouts et Guides de France (SGDF)</h3>
+      <p>
+        La proposition pédagogique des <strong>Farfadets</strong> s'adresse aux enfants de <strong>6 à 8 ans</strong> (ayant 6 ans révolus) et à leurs parents. Réunis au sein d'une <strong>ronde</strong>, les enfants découvrent la méthode scoute à travers le jeu, la vie dans la nature, l'imaginaire de <strong>Tom et Prune</strong>, les <strong>6 Grandir</strong>, la <strong>Charte de la ronde</strong> et les <strong>B.A.S.E.</strong> (Bonnes Actions Scoutes à faire Ensemble), accompagnés par l'équipe formée des <strong>parents-animateurs</strong> et du <strong>responsable Farfadets</strong> (avec l'appui de la <em>Carte GPS</em> et de la <em>Balise</em>).
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       MODALE PERMANENTE : CARTE GPS (AIDE-MÉMOIRE)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="gpsModal" role="dialog" aria-modal="true" aria-labelledby="gpsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="gpsModalTitle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#65B32E" stroke-width="2.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          Carte GPS (Aide-mémoire) — Branche Farfadets (6-8 ans)
+        </h3>
+        <button type="button" class="btn-close" id="closeGpsBtn" aria-label="Fermer l'aide-mémoire">&times;</button>
+      </div>
+
+      <div class="gps-grid">
+        <div class="gps-block">
+          <h4>1. La Ronde</h4>
+          <p>
+            Unité du groupe local rassemblant les enfants de <strong>6 ans révolus à 8 ans</strong> et leurs parents. C'est un petit groupe chaleureux où chaque enfant découvre le scoutisme à son rythme dans un cadre familial et sécurisant.
+          </p>
+        </div>
+
+        <div class="gps-block">
+          <h4>2. La Maîtrise (Adultes éducateurs)</h4>
+          <ul>
+            <li><strong>Le Responsable Farfadets :</strong> Garant du scoutisme vécu par la ronde, il coordonne les parents-animateurs et assure la sécurité. Il porte la <strong>chemise vert clair</strong> et le foulard du groupe.</li>
+            <li><strong>Les Parents-Animateurs :</strong> Ils co-animent les rencontres à tour de rôle et portent le <strong>foulard du groupe</strong> lors des animations.</li>
+          </ul>
+        </div>
+
+        <div class="gps-block">
+          <h4>3. L'Épopée &amp; Tom et Prune</h4>
+          <p>
+            Fil rouge de l'année choisi démocratiquement avec les enfants à partir du conte de la forêt de <strong>Tom et Prune</strong>. Chaque rencontre s'inscrit dans cet imaginaire qui stimule la créativité et la cohésion.
+          </p>
+        </div>
+
+        <div class="gps-block">
+          <h4>4. Les B.A.S.E.</h4>
+          <p>
+            Les <strong>Bonnes Actions Scoutes à faire Ensemble</strong> : deux temps forts par an pour agir <em>avec</em> les autres (et non seulement pour les autres) autour de la <strong>citoyenneté / solidarité</strong> et de la <strong>nature / environnement</strong>.
+          </p>
+        </div>
+
+        <div class="gps-block" style="grid-column: 1 / -1;">
+          <h4>5. Déroulé type d'une rencontre Farfadets</h4>
+          <p>
+            <strong>Accueil et ouverture de la Malle aux trésors</strong> &rarr; <strong>Grand jeu / activité d'épopée</strong> (séquences courtes adaptées aux 6-8 ans) &rarr; <strong>Goûter / vie quotidienne</strong> &rarr; <strong>Temps spirituel</strong> (simple et ancré dans le vécu) &rarr; <strong>Temps des couleurs et fermeture de la Malle</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.25rem; text-align: right;">
+        <button type="button" class="btn btn-primary" id="closeGpsFooterBtn">Fermer la Carte GPS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast non bloquante -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <!-- ======================================================================
+       PIED DE PAGE AVEC MENTION NON OFFICIELLE EXPLICITE
+       ====================================================================== -->
+  <footer>
+    Application indépendante et non officielle conçue pour aider les parents-animateurs à découvrir la proposition pédagogique de la branche Farfadets des Scouts et Guides de France (6-8 ans). Les marques et termes pédagogiques cités appartiennent à l'association des Scouts et Guides de France.
+  </footer>
+
+  <!-- ======================================================================
+       LOGIQUE JAVASCRIPT VANILLA (100 % AUTONOME & HORS-LIGNE)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. DONNÉES PÉDAGOGIQUES DES 4 ÉTAPES
+         -------------------------------------------------------------------- */
+      const STEP1_TRUE_FALSE = [
+        {
+          id: 'tf1',
+          statement: 'Un enfant de 5 ans et demi peut intégrer la ronde dès septembre s\'il fête ses 6 ans à Noël.',
+          isTrue: false,
+          explanation: 'Faux : l\'habilitation d\'accueil impose d\'avoir 6 ans révolus le premier jour de participation. L\'enfant rejoindra donc la ronde dès son 6e anniversaire passé !'
+        },
+        {
+          id: 'tf2',
+          statement: 'Le Responsable Farfadets porte la chemise vert clair et le foulard, tandis que les parents-animateurs portent le foulard du groupe lors des rencontres.',
+          isTrue: true,
+          explanation: 'Vrai : la chemise vert clair identifie les enfants de la branche et le responsable Farfadets ; les parents-animateurs portent le foulard du groupe local lorsqu\'ils animent.'
+        },
+        {
+          id: 'tf3',
+          statement: 'Le thème de l\'épopée de l\'année est décidé uniquement par les adultes avant la rentrée sans consulter les enfants.',
+          isTrue: false,
+          explanation: 'Faux : dès 6 ans, les Farfadets proposent leurs idées en conseil de ronde, puis votent pour choisir ensemble l\'épopée qui guidera leurs aventures !'
+        }
+      ];
+
+      const STEP2_TOOLS = [
+        {
+          id: 'malle',
+          title: 'La Malle aux trésors',
+          definition: 'Coffre de la ronde où l\'on garde la charte, le grimoire, les carnets et l\'objet symbolique de l\'épopée.',
+          feedback: 'Bravo ! Ouvrir et fermer la Malle aux trésors crée un rituel rassurant qui marque le début et la fin de chaque rencontre.'
+        },
+        {
+          id: 'grimoire',
+          title: 'Le Grimoire',
+          definition: 'Livre d\'or collectif qui garde la mémoire dessinée et écrite des aventures de la ronde.',
+          feedback: 'Exact ! Le Grimoire rassemble les photos, dessins et récits des épopées vécues ensemble tout au long de l\'année.'
+        },
+        {
+          id: 'carnet',
+          title: 'Mon carnet Farfadet',
+          definition: 'Carnet personnel remis pour 2 ans à chaque enfant pour dessiner et marquer sa progression.',
+          feedback: 'Parfait ! Chaque Farfadet y garde la trace personnelle de ses découvertes et colorie ses pas sur le chemin des 6 Grandir.'
+        },
+        {
+          id: 'gps-balise',
+          title: 'La Carte GPS & La Balise',
+          definition: 'Outils repères des adultes déclinant les 8 piliers de la méthode scoute pour les 6-8 ans.',
+          feedback: 'Tout à fait ! La Carte GPS synthétise l\'essentiel et la Balise approfondit les enjeux éducatifs pour les parents-animateurs et le responsable.'
+        },
+        {
+          id: 'chartes',
+          title: 'La Charte de la ronde & la Charte des parents',
+          definition: 'Règles de vie co-construites avec les enfants dès 6 ans, et charte d\'organisation entre adultes.',
+          feedback: 'Bien joué ! Co-construire les règles rend les enfants acteurs du vivre-ensemble et clarifie la coopération entre parents.'
+        },
+        {
+          id: 'base',
+          title: 'Les B.A.S.E.',
+          definition: 'Bonnes Actions Scoutes à faire Ensemble : agir avec les autres pour la solidarité et la planète.',
+          feedback: 'Exactement ! Deux fois par an, la ronde vit une B.A.S.E. (citoyenneté/solidarité et nature/environnement) tournée vers les autres.'
+        }
+      ];
+
+      const STEP3_GRANDIR = [
+        {
+          id: 'corps',
+          title: 'Grandir avec son corps',
+          definition: 'Courir dans les bois, aider à monter la tente et apprendre à écouter sa fatigue lors d\'un week-end campé.',
+          feedback: 'Oui ! À 6-8 ans, l\'enfant explore ses capacités motrices, gagne en autonomie et apprend à prendre soin de son corps.'
+        },
+        {
+          id: 'mains-tete',
+          title: 'Grandir avec ses mains et sa tête',
+          definition: 'Fabriquer l\'objet symbolique de l\'épopée, observer les traces d\'animaux et résoudre une énigme.',
+          feedback: 'Bravo ! La curiosité des 6-8 ans s\'éveille par la manipulation concrète, le jeu de piste et l\'observation de la nature.'
+        },
+        {
+          id: 'coeur',
+          title: 'Grandir avec son cœur',
+          definition: 'Identifier ce que l\'on ressent et mettre des mots sur ses émotions pendant le temps des couleurs.',
+          feedback: 'Exact ! Reconnaître et nommer ses joies, peurs ou colères aide l\'enfant à grandir en confiance.'
+        },
+        {
+          id: 'autres',
+          title: 'Grandir avec les autres',
+          definition: 'Écouter l\'idée d\'un camarade, coopérer pendant un jeu et apprendre à faire la paix après un désaccord.',
+          feedback: 'Parfait ! La ronde est un lieu privilégié pour apprendre le partage, l\'entraide et la fraternité.'
+        },
+        {
+          id: 'sagesse',
+          title: 'Grandir avec sagesse',
+          definition: 'Participer à l\'écriture de la charte de la ronde, respecter les règles communes et faire de son mieux.',
+          feedback: 'Bravo ! À défaut de prononcer une promesse (réservée aux Louveteaux-Jeannettes), les Farfadets signent la charte de la ronde.'
+        },
+        {
+          id: 'jesus',
+          title: 'Grandir avec Jésus',
+          definition: 'Prendre un temps calme d\'émerveillement dans la nature et découvrir le message d\'amour de l\'Évangile dans le respect de chacun.',
+          feedback: 'Tout à fait ! À l\'âge des grands « pourquoi », les temps spirituels simples ouvrent à l\'émerveillement et aux valeurs de l\'Évangile.'
+        }
+      ];
+
+      const STEP4_SCENARIOS = [
+        {
+          theme: 'Choix de l\'épopée',
+          question: '1. La ronde démarre son année et vous devez choisir le thème de l\'épopée. Comment procéder avec des enfants de 6 à 8 ans ?',
+          options: [
+            'Choisir le thème entre adultes lors de la réunion de parents pour gagner du temps.',
+            'Recueillir les idées des Farfadets en conseil de ronde, les enrichir avec la maîtrise puis organiser un vote ludique avec les enfants.',
+            'Imposer le même thème que l\'année précédente sans ouvrir la Malle aux trésors.'
+          ],
+          correctIndex: 1,
+          explanation: 'Dès 6 ans, les enfants sont acteurs de leur épopée ! Le recueil d\'idées et le vote en conseil de ronde suscitent leur enthousiasme tout au long de l\'année.'
+        },
+        {
+          theme: 'Week-end campé',
+          question: '2. Vous préparez le premier week-end campé de l\'année avec une première nuit sous tente. Quelle organisation adopter pour rassurer les enfants ?',
+          options: [
+            'Éloigner les tentes des adultes pour habituer immédiatement les enfants à se débrouiller seuls la nuit.',
+            'Installer les tentes des adultes à proximité et bien repérables (avec une lumière douce), vérifier que chaque enfant a une lampe de poche et des vêtements faciles à mettre en autonomie.',
+            'Laisser les enfants choisir leurs vêtements au hasard sans vérifier les sacs de couchage.'
+          ],
+          correctIndex: 1,
+          explanation: 'Une première nuit sous tente réussie repose sur un cadre sécurisant : tentes des parents-animateurs proches, lampe de poche accessible et équipements adaptés à l\'autonomie des 6-8 ans.'
+        },
+        {
+          theme: 'Temps spirituel',
+          question: '3. C\'est à votre binôme d\'animer le petit temps spirituel de fin de rencontre, mais vous ne vous sentez pas « spécialiste ». Que faire ?',
+          options: [
+            'Supprimer ce temps du programme pour ne faire que des jeux sportifs.',
+            'Rester simple et authentique en partant du vécu de la rencontre (un temps calme, une histoire ou un texte), en vous appuyant sur les fiches pédagogiques, l\'animateur Cléophas ou l\'aumônier du groupe.',
+            'Faire un exposé théorique de 30 minutes devant les enfants assis en cercle.'
+          ],
+          correctIndex: 1,
+          explanation: 'Pas besoin d\'être théologien ! La simplicité, le lien avec ce que la ronde vient de vivre et le soutien de l\'animateur Cléophas ou de l\'aumônier du groupe suffisent amplement.'
+        },
+        {
+          theme: 'Vivre ensemble & Charte',
+          question: '4. Pendant un jeu collectif, deux Farfadets se disputent et ne respectent plus les règles du jeu. Comment réagir ?',
+          options: [
+            'S\'appuyer sur la Charte de la ronde co-construite ensemble au début de l\'année, prendre un temps d\'écoute calme avec eux et les aider à retrouver un comportement bienveillant.',
+            'Punir toute la ronde en arrêtant définitivement l\'après-midi.',
+            'Ignorer la dispute en espérant que le jeu continue tout seul.'
+          ],
+          correctIndex: 0,
+          explanation: 'Parce qu\'elle a été écrite et signée par les enfants eux-mêmes, la Charte de la ronde est un repère positif et légitime pour réguler les conflits avec bienveillance.'
+        },
+        {
+          theme: 'Clôture & Temps des couleurs',
+          question: '5. La rencontre touche à sa fin après le goûter. Comment clôturer ce moment avec la ronde ?',
+          options: [
+            'Rendre immédiatement les enfants aux parents sur le parking sans rassemblement.',
+            'Vivre le Temps des couleurs avec le jeu des émotions pour que chacun exprime son ressenti, inviter à colorier un pas dans Mon carnet Farfadet et refermer la Malle aux trésors.',
+            'Distribuer une note chiffrée sur 20 à chaque enfant pour évaluer ses performances.'
+          ],
+          correctIndex: 1,
+          explanation: 'Le Temps des couleurs, le coloriage dans Mon carnet Farfadet et la fermeture de la Malle aux trésors offrent un rituel apaisant qui valorise chaque enfant sans compétition.'
+        }
+      ];
+
+      const EMOTIONS_7_COLORS = [
+        { name: 'Rouge', meaning: 'Enthousiasme', color: '#E13B3E', textColor: '#FFFFFF', borderColor: '#B52225' },
+        { name: 'Orange', meaning: 'Énergie', color: '#F4821A', textColor: '#FFFFFF', borderColor: '#D46608' },
+        { name: 'Jaune', meaning: 'Joie', color: '#F4C414', textColor: '#1F2937', borderColor: '#D4A300' },
+        { name: 'Vert', meaning: 'Sérénité', color: '#65B32E', textColor: '#FFFFFF', borderColor: '#4A8C1C' },
+        { name: 'Bleu', meaning: 'Confiance', color: '#2B8CBE', textColor: '#FFFFFF', borderColor: '#1D6B94' },
+        { name: 'Violet', meaning: 'Émerveillement', color: '#7E57C2', textColor: '#FFFFFF', borderColor: '#5E3B9E' },
+        { name: 'Rose', meaning: 'Bienveillance', color: '#EC4899', textColor: '#FFFFFF', borderColor: '#BE185D' }
+      ];
+
+      /* --------------------------------------------------------------------
+         2. ÉTAT DU JEU & UTILITAIRES
+         -------------------------------------------------------------------- */
+      const state = {
+        playerName: 'Camille',
+        rondeName: 'Ronde des Chênes',
+        stars: 0,
+        maxStars: 20, // 3 (Étape 1) + 6 (Étape 2) + 6 (Étape 3) + 5 (Étape 4)
+        step1: { answeredIds: new Set() },
+        step2: { selectedLeft: null, matchedIds: new Set(), attempts: new Set() },
+        step3: { selectedLeft: null, matchedIds: new Set(), attempts: new Set() },
+        step4: { currentIndex: 0, answered: false },
+        selectedColor: EMOTIONS_7_COLORS[2], // Jaune joie par défaut
+        commitment: ''
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      function shuffle(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function showToast(msg) {
+        const el = $('#toastMsg');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.display = 'none'; }, 3000);
+      }
+
+      function addStars(pts) {
+        state.stars += pts;
+        $('#starsDisplay').textContent = `${state.stars} / ${state.maxStars} Étoiles d'Explorateur`;
+      }
+
+      function goToStep(stepNumber) {
+        $$('.screen').forEach((s) => s.classList.remove('active'));
+        $(`#screen-${stepNumber}`).classList.add('active');
+
+        const pct = stepNumber * 25;
+        $('#progressBarFill').style.width = `${pct}%`;
+        $('#progressBarTrack').setAttribute('aria-valuenow', String(pct));
+
+        $$('.step-pill').forEach((pill, idx) => {
+          const num = idx + 1;
+          pill.classList.remove('active', 'done');
+          if (num < stepNumber) pill.classList.add('done');
+          if (num === stepNumber) pill.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* --------------------------------------------------------------------
+         3. ÉTAPE 1 : CARTES VRAI OU FAUX
+         -------------------------------------------------------------------- */
+      function renderStep1Icebreakers() {
+        const grid = $('#tfGrid');
+        grid.innerHTML = '';
+
+        STEP1_TRUE_FALSE.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'tf-card';
+          card.innerHTML = `
+            <p class="tf-statement">« ${item.statement} »</p>
+            <div>
+              <div class="tf-buttons">
+                <button type="button" class="btn-tf" data-val="true">Vrai</button>
+                <button type="button" class="btn-tf" data-val="false">Faux</button>
+              </div>
+              <div class="tf-feedback"></div>
+            </div>
+          `;
+
+          const buttons = card.querySelectorAll('.btn-tf');
+          const fb = card.querySelector('.tf-feedback');
+
+          buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (state.step1.answeredIds.has(item.id)) return;
+              state.step1.answeredIds.add(item.id);
+              buttons.forEach((b) => { b.disabled = true; });
+
+              const userChoice = btn.dataset.val === 'true';
+              const isCorrect = userChoice === item.isTrue;
+
+              if (isCorrect) {
+                card.classList.add('solved-ok');
+                btn.style.background = 'var(--vert-pomme)';
+                btn.style.color = '#FFFFFF';
+                btn.style.borderColor = 'var(--vert-pomme)';
+                addStars(1);
+                fb.innerHTML = `<strong style="color:var(--vert-foret);">✓ Bravo (+1 Étoile) !</strong> ${item.explanation}`;
+              } else {
+                card.classList.add('solved-ko');
+                btn.style.background = 'var(--rouge-clair)';
+                btn.style.borderColor = 'var(--rouge-erreur)';
+                fb.innerHTML = `<strong style="color:#92400E;">À retenir :</strong> ${item.explanation}`;
+              }
+              fb.classList.add('visible');
+
+              const count = state.step1.answeredIds.size;
+              $('#step1Status').textContent = `Cartes brise-glace répondues : ${count} / ${STEP1_TRUE_FALSE.length}`;
+              if (count === STEP1_TRUE_FALSE.length) {
+                $('#toStep2Btn').disabled = false;
+              }
+            });
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         4. ÉTAPES 2 & 3 : JEUX D'ASSOCIATION INTERACTIFS
+         -------------------------------------------------------------------- */
+      function setupMatching({ items, leftId, rightId, feedbackId, progressId, nextBtnId, stepState, label }) {
+        const leftCol = $(leftId);
+        const rightCol = $(rightId);
+        const feedback = $(feedbackId);
+        const progress = $(progressId);
+        const nextBtn = $(nextBtnId);
+
+        const leftHeader = leftCol.querySelector('.match-col-title').outerHTML;
+        const rightHeader = rightCol.querySelector('.match-col-title').outerHTML;
+        leftCol.innerHTML = leftHeader;
+        rightCol.innerHTML = rightHeader;
+
+        shuffle(items).forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `
+            <span class="item-badge-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D5A1E" stroke-width="2.2">
+                <polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2"/>
+              </svg>
+            </span>
+            <strong style="color: var(--vert-foret);">${item.title}</strong>
+          `;
+          btn.addEventListener('click', () => {
+            if (stepState.matchedIds.has(item.id)) return;
+            leftCol.querySelectorAll('.match-item').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            stepState.selectedLeft = item.id;
+          });
+          leftCol.appendChild(btn);
+        });
+
+        shuffle(items).forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'match-item';
+          btn.dataset.id = item.id;
+          btn.innerHTML = `<span>${item.definition}</span>`;
+
+          btn.addEventListener('click', () => {
+            if (stepState.matchedIds.has(item.id)) return;
+            if (!stepState.selectedLeft) {
+              showToast('Sélectionnez d\'abord un élément dans la colonne de gauche !');
+              return;
+            }
+
+            const leftBtn = leftCol.querySelector(`.match-item[data-id="${stepState.selectedLeft}"]`);
+            const data = items.find((i) => i.id === stepState.selectedLeft);
+
+            if (stepState.selectedLeft === item.id) {
+              stepState.matchedIds.add(item.id);
+              leftBtn.classList.remove('selected');
+              leftBtn.classList.add('matched');
+              btn.classList.add('matched');
+
+              if (!stepState.attempts.has(item.id)) {
+                addStars(1);
+              }
+              stepState.attempts.add(item.id);
+              stepState.selectedLeft = null;
+
+              feedback.className = 'feedback-panel visible success';
+              feedback.innerHTML = `<strong>✓ ${data.title} :</strong> ${data.feedback}`;
+              progress.textContent = `${label} : ${stepState.matchedIds.size} / ${items.length}`;
+
+              if (stepState.matchedIds.size === items.length) {
+                nextBtn.disabled = false;
+                showToast('Bravo ! Toutes les associations sont validées.');
+              }
+            } else {
+              stepState.attempts.add(stepState.selectedLeft);
+              btn.classList.add('wrong');
+              leftBtn.classList.add('wrong');
+              feedback.className = 'feedback-panel visible error';
+              feedback.innerHTML = `<strong>✗ Pas tout à fait !</strong> Cette définition ne correspond pas à <em>${data.title}</em>. Essayez une autre carte à droite !`;
+              setTimeout(() => {
+                btn.classList.remove('wrong');
+                leftBtn.classList.remove('wrong');
+              }, 420);
+            }
+          });
+          rightCol.appendChild(btn);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         5. ÉTAPE 4 : MISES EN SITUATION, TEMPS DES COULEURS & BREVET
+         -------------------------------------------------------------------- */
+      function renderScenario() {
+        const idx = state.step4.currentIndex;
+        const sc = STEP4_SCENARIOS[idx];
+        state.step4.answered = false;
+
+        $('#scenarioCounter').textContent = `Situation ${idx + 1} sur ${STEP4_SCENARIOS.length}`;
+        $('#scenarioThemeBadge').textContent = `Thème : ${sc.theme}`;
+        $('#scenarioTag').textContent = sc.theme;
+        $('#scenarioQuestion').textContent = sc.question;
+
+        const feedback = $('#feedback-step-4');
+        feedback.className = 'feedback-panel';
+        feedback.innerHTML = '';
+
+        const nextBtn = $('#nextScenarioBtn');
+        nextBtn.style.display = 'none';
+        nextBtn.innerHTML = idx === STEP4_SCENARIOS.length - 1
+          ? 'Vivre le Temps des Couleurs &#8594;'
+          : 'Situation suivante &#8594;';
+
+        const list = $('#scenarioOptions');
+        list.innerHTML = '';
+        const letters = ['A', 'B', 'C'];
+
+        sc.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = `<span class="option-letter">${letters[optIdx]}</span><span>${opt}</span>`;
+
+          btn.addEventListener('click', () => {
+            if (state.step4.answered) return;
+            state.step4.answered = true;
+
+            const all = list.querySelectorAll('.option-btn');
+            all.forEach((b) => { b.disabled = true; });
+
+            if (optIdx === sc.correctIndex) {
+              btn.classList.add('correct');
+              addStars(1);
+              feedback.className = 'feedback-panel visible success';
+              feedback.innerHTML = `<strong>✓ Belle posture de parent-animateur (+1 Étoile) !</strong><br>${sc.explanation}`;
+            } else {
+              btn.classList.add('incorrect');
+              all[sc.correctIndex].classList.add('correct');
+              feedback.className = 'feedback-panel visible error';
+              feedback.innerHTML = `<strong>✗ Ce n'est pas l'attitude recommandée.</strong><br>${sc.explanation}`;
+            }
+            nextBtn.style.display = 'inline-flex';
+          });
+          list.appendChild(btn);
+        });
+      }
+
+      function showTempsDesCouleursAndDiploma() {
+        $('#partA-card').style.display = 'none';
+        $('#partB-card').style.display = 'block';
+
+        const grid = $('#emotionsGrid');
+        grid.innerHTML = '';
+
+        EMOTIONS_7_COLORS.forEach((emo, index) => {
+          const isDefault = index === 2; // Jaune joie par défaut
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'emotion-card' + (isDefault ? ' selected' : '');
+          card.style.borderColor = isDefault ? emo.borderColor : 'var(--bordure-douce)';
+          card.innerHTML = `
+            <div class="emotion-dot" style="background-color:${emo.color}; color:${emo.textColor}; border:1px solid ${emo.borderColor};">
+              ★
+            </div>
+            <strong style="display:block; font-size:0.94rem;">${emo.name}</strong>
+            <span style="font-size:0.76rem; color:var(--texte-secondaire);">${emo.meaning}</span>
+          `;
+
+          card.addEventListener('click', () => {
+            grid.querySelectorAll('.emotion-card').forEach((c) => {
+              c.classList.remove('selected');
+              c.style.borderColor = 'var(--bordure-douce)';
+            });
+            card.classList.add('selected');
+            card.style.borderColor = emo.borderColor;
+            state.selectedColor = emo;
+            updateDiploma();
+          });
+
+          grid.appendChild(card);
+        });
+
+        updateDiploma();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateDiploma() {
+        const today = new Date().toLocaleDateString('fr-FR', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric'
+        });
+
+        $('#diplomaPlayerName').textContent = state.playerName;
+        $('#diplomaRondeName').textContent = state.rondeName;
+        $('#diplomaScorePill').textContent = `Score : ${state.stars} / ${state.maxStars} Étoiles d'Explorateur`;
+        $('#diplomaEmotionPill').textContent = `Couleur : ${state.selectedColor.name} (${state.selectedColor.meaning})`;
+        $('#diplomaDatePill').textContent = `Délivré le ${today}`;
+
+        const commitEl = $('#diplomaCommitmentText');
+        if (state.commitment.trim()) {
+          commitEl.style.display = 'block';
+          commitEl.textContent = `« Mon engagement pour l'année : ${state.commitment.trim()} »`;
+        } else {
+          commitEl.style.display = 'none';
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. RÉINITIALISATION & INITIALISATION
+         -------------------------------------------------------------------- */
+      function resetGame() {
+        state.stars = 0;
+        state.step1 = { answeredIds: new Set() };
+        state.step2 = { selectedLeft: null, matchedIds: new Set(), attempts: new Set() };
+        state.step3 = { selectedLeft: null, matchedIds: new Set(), attempts: new Set() };
+        state.step4 = { currentIndex: 0, answered: false };
+        state.selectedColor = EMOTIONS_7_COLORS[2];
+        state.commitment = '';
+
+        $('#starsDisplay').textContent = `0 / ${state.maxStars} Étoiles d'Explorateur`;
+        $('#step1Status').textContent = 'Cartes brise-glace répondues : 0 / 3';
+        $('#progress-step-2').textContent = 'Associations validées : 0 / 6';
+        $('#progress-step-3').textContent = 'Axes reliés : 0 / 6';
+        $('#toStep2Btn').disabled = true;
+        $('#toStep3Btn').disabled = true;
+        $('#toStep4Btn').disabled = true;
+        $('#feedback-step-2').className = 'feedback-panel';
+        $('#feedback-step-3').className = 'feedback-panel';
+        $('#partA-card').style.display = 'block';
+        $('#partB-card').style.display = 'none';
+        $('#commitmentInput').value = '';
+
+        renderStep1Icebreakers();
+
+        setupMatching({
+          items: STEP2_TOOLS,
+          leftId: '#tools-left',
+          rightId: '#tools-right',
+          feedbackId: '#feedback-step-2',
+          progressId: '#progress-step-2',
+          nextBtnId: '#toStep3Btn',
+          stepState: state.step2,
+          label: 'Associations validées'
+        });
+
+        setupMatching({
+          items: STEP3_GRANDIR,
+          leftId: '#grandir-left',
+          rightId: '#grandir-right',
+          feedbackId: '#feedback-step-3',
+          progressId: '#progress-step-3',
+          nextBtnId: '#toStep4Btn',
+          stepState: state.step3,
+          label: 'Axes reliés'
+        });
+
+        renderScenario();
+        goToStep(1);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Navigation entre les étapes
+        $('#toStep2Btn').addEventListener('click', () => {
+          state.playerName = $('#parentNameInput').value.trim() || 'Camille';
+          state.rondeName = $('#rondeNameInput').value.trim() || 'Ronde des Chênes';
+          goToStep(2);
+        });
+
+        $('#toStep3Btn').addEventListener('click', () => goToStep(3));
+
+        $('#toStep4Btn').addEventListener('click', () => {
+          renderScenario();
+          goToStep(4);
+        });
+
+        $('#nextScenarioBtn').addEventListener('click', () => {
+          if (state.step4.currentIndex < STEP4_SCENARIOS.length - 1) {
+            state.step4.currentIndex++;
+            renderScenario();
+          } else {
+            showTempsDesCouleursAndDiploma();
+          }
+        });
+
+        $('#commitmentInput').addEventListener('input', (e) => {
+          state.commitment = e.target.value;
+          updateDiploma();
+        });
+
+        // Modale Carte GPS (Aide-mémoire)
+        const gpsModal = $('#gpsModal');
+        $('#openGpsBtn').addEventListener('click', () => gpsModal.classList.add('open'));
+        $('#closeGpsBtn').addEventListener('click', () => gpsModal.classList.remove('open'));
+        $('#closeGpsFooterBtn').addEventListener('click', () => gpsModal.classList.remove('open'));
+        gpsModal.addEventListener('click', (e) => {
+          if (e.target === gpsModal) gpsModal.classList.remove('open');
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && gpsModal.classList.contains('open')) {
+            gpsModal.classList.remove('open');
+          }
+        });
+
+        // Impression PDF & Rejouer
+        $('#printDiplomaBtn').addEventListener('click', () => window.print());
+        $('#replayBtn').addEventListener('click', resetGame);
+
+        resetGame();
+      });
+    })();
+  </script>
+</body>
+</html>
