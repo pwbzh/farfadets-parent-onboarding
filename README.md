@@ -15,8 +15,8 @@ Built as a zero-dependency, single-file HTML/CSS/JS application, this game guide
 
 No web server, build step, or internet connection is required:
 
-1. Download `l_pop_e_des_parents_jeu_farfadets_sgdf_non_officiel.html`.
-2. Open it directly in your browser (e.g. `firefox l_pop_e_des_parents_jeu_farfadets_sgdf_non_officiel.html` or `chromium l_pop_e_des_parents_jeu_farfadets_sgdf_non_officiel.html`).
+1. Download `index.html`.
+2. Open it directly in your browser (e.g. `firefox index.html` or `chromium index.html`).
 
 ## Disclaimer
 
